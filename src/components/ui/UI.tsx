@@ -1,12 +1,10 @@
 import { a, useTransition } from '@react-spring/web'
-import { useState } from 'react'
 
 import { useDebug, useIsTouch, useVisualViewport } from '@hooks'
 import { DirectionPhase, EditorPhase, useDirection, useEditor } from '@stores'
 import { shareCard } from '@utils'
 
 import { Button } from './Button'
-import { CardARLink } from './CardARLink'
 import { fadeTransition } from './fade-transition'
 
 const editorButtonClassName = 'max-md:w-24 max-md:min-w-0!'
@@ -51,7 +49,6 @@ function EditButton({ preview, onClick }: { preview: boolean; onClick: () => voi
 }
 
 export function UI() {
-  const [arSlot, setARSlot] = useState<HTMLDivElement | null>(null)
   const debug = useDebug()
   const isTouch = useIsTouch()
   const { height: viewportHeight, offsetTop: viewportOffsetTop } = useVisualViewport()
@@ -120,7 +117,6 @@ export function UI() {
         top: viewportOffsetTop,
       }}
     >
-      {phase >= DirectionPhase.DEDICATION && <CardARLink target={arSlot} />}
 
       {startActionTransition(
         (spring, show) =>
@@ -197,26 +193,7 @@ export function UI() {
                     inert={editMode}
                     style={spring}
                   >
-                    <div className="flex flex-col gap-2">
-                      <p>
-                        Made with ♥︎ by{' '}
-                        <a
-                          className="pointer-events-auto cursor-pointer underline hover:bg-white/20"
-                          target="_blank"
-                          href="https://linktr.ee/dammafra"
-                        >
-                          dammafra
-                        </a>
-                      </p>
-                      {/* <Button href="https://www.buymeacoffee.com/dammafra" target="_blank">
-                        <img src="./bmc.png" alt="" className="h-6" />
-                        Buy me a coffee
-                      </Button> */}
-                    </div>
-                    <div className="flex flex-col gap-2">
-                      <div ref={setARSlot} className="contents" />
-                      <Button onClick={() => setEditMode(true)}>Share</Button>
-                    </div>
+                    <div className="pointer-events-auto text-xs opacity-70"><details><summary>Credits &amp; licence</summary><a href="https://github.com/solphoebus/Christmasi-card" target="_blank" rel="noreferrer">Original 3D card by Francesco Dammacco · AGPL-3.0 · Source</a></details></div>
                   </a.div>
                 ),
               )}
@@ -225,10 +202,7 @@ export function UI() {
                 (spring, show) =>
                   show && (
                     <a.div style={spring} aria-hidden={isWriting}>
-                      <p>{foldInstruction}</p>
-                      <p>{isTouch ? 'Rotate with one finger' : 'Left click and drag to rotate'}</p>
-                      <p>{isTouch ? 'Move with two fingers' : 'Right click and drag to move'}</p>
-                      <p>{isTouch ? 'Pinch to zoom' : 'Scroll to zoom'}</p>
+                      <p className="sr-only">{foldInstruction}</p>
                     </a.div>
                   ),
               )}
