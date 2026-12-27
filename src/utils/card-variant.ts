@@ -82,6 +82,5 @@ const cardProfiles = {
 
 export type CardVariant = keyof typeof cardProfiles
 
-// shortcut: the sleigh stays hidden until a way to pick the card is designed, so every link opens the tree.
-export const cardVariant: CardVariant = 'tree'
+export const cardVariant: CardVariant = new URLSearchParams(location.search).get('variant') === 'sleigh' ? 'sleigh' : 'tree'
 export const cardProfile: CardProfile = cardProfiles[cardVariant]
