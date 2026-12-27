@@ -1,4 +1,3 @@
-import { randomOneOf } from './random'
 import { safeDecode } from './safe-decode'
 import type { VaraFontOptions } from './vara-text'
 
@@ -7,25 +6,12 @@ export interface ReceivedCardText {
   message: string
 }
 
-const DEDICATIONS = [
-  'To the one reading this',
-  'To whoever this reaches',
-  'To anyone who finds this message',
-  'To you',
-]
-
-const MESSAGES = [
-  'Wishing you a joyful Christmas and a New Year filled with peace and happiness.',
-  'May this holiday season be filled with laughter, love and cherished moments with loved ones.',
-  'Sending you heartfelt wishes for a Merry Christmas and a wonderful New Year.',
-  'May this festive season bring you joy, love, and unforgettable memories.',
-  'Warmest wishes for a Christmas full of cheer and a bright New Year ahead.',
-  'Hoping your holidays are filled with happiness, relaxation, and good company.',
-  'Wishing you all the magic of Christmas and the hope of a prosperous New Year.',
-  'May the spirit of the season fill your heart with peace and happiness throughout the year.',
-  'Sending love and best wishes for a festive Christmas and a successful New Year.',
-  'May your holidays sparkle with joy and your New Year be full of exciting opportunities.',
-]
+const dedication = 'To my dearest love,\nPrincess Kashu'
+const messages = {
+  tree: 'A tiny post Christmas Christmas Card for you.\nBecause it is always Christmas with you.\nI love you endlessly and there exists no happiness without my beautiful eepi baby in it.',
+  sleigh: 'Santa Klaus traversed the entire universe, in his hunt for the most beautiful girl in the universe he landed at Raheja Gardens.\nMerry Christmas my precious angel.\nYou are the greatest present anyone could ever have.',
+}
+const variant = new URLSearchParams(location.search).get('variant') === 'sleigh' ? 'sleigh' : 'tree'
 
 function decodeText(value: unknown) {
   if (typeof value !== 'string') return ''
@@ -67,10 +53,10 @@ const received = readCardQuery(location.search)
 
 export const currentCardText: ReceivedCardText = {
   dedication:
-    decodeText(received?.dedication ?? import.meta.env.VITE_DEDICATION) || randomOneOf(DEDICATIONS),
+    decodeText(received?.dedication ?? import.meta.env.VITE_DEDICATION) || dedication,
   message:
     decodeText(received?.message ?? import.meta.env.VITE_MESSAGE) ||
-    randomOneOf(MESSAGES) + '\n\nFrom dammafra.',
+    messages[variant],
 }
 
 interface CardPageLayout extends Partial<VaraFontOptions> {
