@@ -9,7 +9,7 @@ export interface ReceivedCardText {
 const dedication = 'To my dearest love,\nPrincess Kashu'
 const messages = {
   tree: 'A tiny post Christmas Christmas Card for you.\nBecause it is always Christmas with you.\nI love you endlessly and there exists no happiness without my beautiful eepi baby in it.',
-  sleigh: 'Santa Klaus traversed the entire universe, in his hunt for the most beautiful girl in the universe he landed at Raheja Gardens.\nMerry Christmas my precious angel.\nYou are the greatest present anyone could ever have.',
+  sleigh: 'Santa Klaus traversed the entire universe, in his hunt for the most beautiful girl in the universe he finally found Princess Kashu.\nMerry Christmas my precious angel.\nYou are the greatest present anyone could ever have.',
 }
 const variant = new URLSearchParams(location.search).get('variant') === 'sleigh' ? 'sleigh' : 'tree'
 
